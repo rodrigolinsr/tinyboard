@@ -6,4 +6,5 @@
 /logs/*
 !/logs/README.md
 .phpunit.result.cache
+/.phpunit.cache/
 .env*

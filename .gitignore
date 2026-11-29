@@ -11,6 +11,7 @@
 /tinyboard-backend/var/
 /tinyboard-backend/logs/
 /tinyboard-backend/.phpunit.result.cache
+/tinyboard-backend/.phpunit.cache/
 
 # Frontend
 /tinyboard-frontend/node_modules/
