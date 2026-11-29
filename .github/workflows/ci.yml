@@ -26,7 +26,7 @@ jobs:
       SESSION_TTL_HOURS: "1"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -80,20 +80,20 @@ jobs:
       - frontend-tests
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push backend image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./tinyboard-backend
           file: ./tinyboard-backend/Dockerfile.prod
@@ -103,7 +103,7 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/tinyboard-backend:${{ github.sha }}
 
       - name: Build and push frontend image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: ./tinyboard-frontend
           file: ./tinyboard-frontend/Dockerfile.prod
