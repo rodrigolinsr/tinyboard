@@ -1,8 +1,9 @@
-FROM node:24-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
-RUN corepack enable
+# Node 25+ no longer bundles Corepack; it reads the pnpm version from packageManager.
+RUN npm install -g corepack && corepack enable
 
 COPY package.json pnpm-lock.yaml ./
 
