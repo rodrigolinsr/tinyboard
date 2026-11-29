@@ -26,6 +26,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Runtime config must load before any app code reads window.__APP_CONFIG__. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/runtime-config" />
       </head>
       <body className={`${displayFont.variable} ${bodyFont.variable} antialiased`}>

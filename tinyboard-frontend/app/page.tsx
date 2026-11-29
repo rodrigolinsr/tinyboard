@@ -476,6 +476,8 @@ export default function Home() {
   const [passwordNotice, setPasswordNotice] = useState<{ tone: 'success' | 'error'; message: string } | null>(null)
 
   useEffect(() => {
+    // Flip after mount so client-only UI never renders during SSR/hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsHydrated(true)
   }, [])
 
@@ -483,6 +485,8 @@ export default function Home() {
     if (typeof window === 'undefined') return
     const stored = window.localStorage.getItem('my-board:sidebar-open')
     if (stored !== null) {
+      // localStorage is only readable after mount; syncing it here is intentional.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSidebarOpen(stored === 'true')
     }
   }, [])
