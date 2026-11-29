@@ -28,12 +28,14 @@ class SessionManager
         $expires = $now->modify('+' . $this->ttlHours . ' hours');
 
         $stmt = $this->connection->pdo()->prepare('INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (:token, :user_id, :expires_at, :created_at)');
-        if (!$stmt->execute([
-            'token' => $token,
-            'user_id' => $userId,
-            'expires_at' => $expires->format('c'),
-            'created_at' => $now->format('c'),
-        ])) {
+        if (
+            !$stmt->execute([
+                'token' => $token,
+                'user_id' => $userId,
+                'expires_at' => $expires->format('c'),
+                'created_at' => $now->format('c'),
+            ])
+        ) {
             throw new RuntimeException('Failed to create session.');
         }
 

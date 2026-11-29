@@ -4,11 +4,11 @@ Welcome to **TinyBoard** 🧩 — a minimal, reliable Kanban API built with Slim
 
 ## 🌟 Highlights
 
-- ✅ Slim 4 + PHP 8.3
+- ✅ Slim 4 + PHP 8.5 (PHP-DI 7, Monolog 3)
 - ✅ SQLite for fast local development
 - ✅ Internal-only auth endpoints (protected by internal API key + host allowlist)
 - ✅ External API access via `X-API-Key`
-- ✅ Full test suite via PHPUnit
+- ✅ Full test suite via PHPUnit 13, static analysis via PHPStan 2, coding standard via PHP_CodeSniffer 4
 
 ## 🧭 Quick Start
 
