@@ -83,6 +83,20 @@
 }
 
 @layer base {
+  /* Keep the pre-4.3 Tailwind fallback stack; 4.3 switched preflight to -apple-system/Arial. */
+  html,
+  :host {
+    font-family: var(
+      --default-font-family,
+      ui-sans-serif,
+      system-ui,
+      sans-serif,
+      "Apple Color Emoji",
+      "Segoe UI Emoji",
+      "Segoe UI Symbol",
+      "Noto Color Emoji"
+    );
+  }
   * {
     @apply border-border outline-ring/50;
   }

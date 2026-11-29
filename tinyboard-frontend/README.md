@@ -10,6 +10,11 @@ Welcome to **TinyBoard** — a clean, fast Kanban UI powered by Next.js, Tailwin
 - ✅ Internal auth routed through Next.js API handlers
 - ✅ Tests with Vitest + RTL
 
+## 🧰 Requirements
+
+- Node.js 26 (LTS)
+- pnpm 12 (pinned via `packageManager`; run `corepack enable` after `npm install -g corepack`, since Node 25+ no longer bundles Corepack)
+
 ## 🚀 Run Locally
 
 ### 1) Environment
@@ -39,6 +44,17 @@ http://localhost:3000
 ```bash
 pnpm test
 ```
+
+### 4) Lint & Type-check
+
+```bash
+pnpm lint
+pnpm typecheck
+```
+
+`pnpm typecheck` runs the TypeScript 7 native compiler (`@typescript/native`). The `typescript`
+package is aliased to `@typescript/typescript6`, because TypeScript 7.0 ships no JS API yet and
+typescript-eslint and Next.js still need the 6.0 API.
 
 ## 🐳 Run with Docker
 
